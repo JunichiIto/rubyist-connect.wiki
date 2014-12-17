@@ -2,30 +2,37 @@
 
 この手順は基本的にMacを対象にします。
 
+うまくいかない場合は [Issue](https://github.com/yuji-shimoda/rubyist-connect/issues) 等を利用して質問してください。  
+また、手順の間違いや他の人も困りそうな補足事項があれば、このWikiを自由に編集してもらって構いません。
+
 ## 基本的な環境構築
 
 すでに完了している人は読み飛ばしてもらっても構いません。
 
 ### rbenvのインストール
 
-Rubyのバージョン管理はrbenvで行うことを推奨します。
+Rubyのバージョン管理はrbenvで行うことを推奨します。  
 筆者は以下の記事を見ながらインストールしました。
 
 [OS X で rbenv を使って ruby 1.9.3 or 2.0.0 の環境を作る](http://qiita.com/sora_h/items/9dd797f42e7bea674705)
 
-ただし、2013年の記事なので情報が古くなっている部分があるかもしれません。
+ただし、2013年の記事なので情報が古くなっている部分があるかもしれません。  
 適宜、ネットの情報を参考にしながらrbenvをインストールしてください。
 
-### 最新版のRubyのインストール
+また、rbenv-gem-rehashを入れておくと面倒な`rbenv rehash`の実行が不要になるので、あわせてインストールしておくことをオススメします。
 
-rbenvを使って最新版のRubyをインストールしてください。
-最新版のバージョン番号は以下のページで確認できます。
+[rbenv を使っているなら rbenv-gem-rehash を使おう](http://qiita.com/riocampos/items/f0fe7217972b312c4f3a)
 
-[https://www.ruby-lang.org/ja/downloads/](https://www.ruby-lang.org/ja/downloads/)
+### 適切なバージョンのRubyのインストール
+
+rbenvを使ってRubyをインストールしてください。  
+rubyist-connectで使用しているRubyのバージョンは以下のファイルで確認できるので、同じバージョンのRubyをインストールします。
+
+https://github.com/yuji-shimoda/rubyist-connect/blob/master/.ruby-version
 
 ### PostgreSQLのインストール
 
-PostgreSQLをインストールしてください。
+PostgreSQLをインストールしてください。  
 Homebrewでインストールするのが手軽だと思います。
 
 [Homebrewを使ったPostgreSQLのインストール(Mac OS Lion)](http://qiita.com/tstomoki/items/0f1a930bd42a8e1fdaac)
@@ -41,3 +48,91 @@ Homebrewをインストールしていない場合は、先にHomebrewをイン�
 Gitのインストールが済んでいない人はGitをインストールしてください。
 
 [gitインストールを1分で済ませる【Mac編】](http://www.tettori.net/post/1491/)
+
+### GitHubアカウントの作成
+
+GitHubアカウントを作成していない人はアカウントを作成してください。  
+また、必要に応じてSSH認証キーの登録等を済ませておいてください。
+
+[SSH認証キーをGitHubへ設定する。（Mac用）](http://qiita.com/Mitsunori_Tsukada/items/6886f1f28d9485484822)
+
+### Powのインストール
+
+Powをインストールしておくと、毎回Railsサーバーを立ち上げなくて済むので非常に便利です。  
+Powのインストールは以下のコマンドで実行できます。
+
+````
+curl get.pow.cx | sh
+````
+
+## rubyist-connectの環境構築
+
+これ以降はrubyist-connect固有の環境構築手順になります。
+
+### リポジトリを自分のアカウントにフォークする
+
+https://github.com/yuji-shimoda/rubyist-connect/ にアクセスし、画面右上の「Fork」ボタンをクリックして、リポジトリを自分のGitHubアカウントにフォークしてください。
+
+### ローカルマシンにリポジトリをcloneする
+
+フォークしたリポジトリを開いて、SSH URLをコピーします。（画面の右端に表示されています）  
+以下のようにして、ローカルにリポジトリをクローンしてください。
+
+````
+cd (任意の開発用ディレクトリ)
+git clone git@github.com:(あなたのGitHubアカウント)/rubyist-connect.git
+cd rubyist-connect
+````
+
+### 必要なGemをインストールする
+
+Bundlerを使って、Gemをインストールしてください。
+
+````
+bundle install -j4
+````
+
+bundleコマンドが見つからない場合は、先にgemをインストールしてください。
+
+````
+gem install bundler
+````
+
+### 開発用データベースを作成する
+
+rakeコマンドを使って開発用データベースを作成してください。
+
+````
+bin/rake db:create
+bin/rake db:migrate
+````
+
+### Powのリンクを作成する
+
+`bin/rails s`ではなく、Powを使って画面を開けるようにしておくと便利です。
+Powを使って画面を開く場合は以下の手順でセットアップします。
+
+````
+# Powder gemをまだインストールしていない場合
+gem install powder
+
+powder link
+powder open
+````
+
+ブラウザが起動し、 http://rubyist-connect.dev というURLでエラーなく画面が表示されればOKです。
+
+#### PowderのTips
+
+PowderはPow用のショートカットコマンドを提供してくれるgemです。
+開発中は以下のようなコマンドをよく使うと思います。
+
+````
+# Powの再起動
+powder -r
+
+# development.logの確認（終了はCtrl-C）
+powder applog
+````
+
+新しいGemをインストールしたり、config以下のファイルを変更したりした場合は、Powを再起動しないと変更が反映されない場合があります。
