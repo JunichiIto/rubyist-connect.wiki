@@ -37,6 +37,11 @@ remoteを登録しておくと、Heroku関連のコマンドを実施する場�
 このコマンドはheroku_san gemが提供しているコマンドです。  
 productionとstagingが追加されたのは、config/heroku.ymlでそのような設定を記述しているためです。
 
+### Collaborator権限の取得
+
+Herokuにデプロイするためには、HerokuのCollaborator権限が必要です。  
+権限がない場合は、システム管理者(yuji-shimoda)に権限の付与を依頼してください。
+
 ## rubyist-connectのデプロイ手順
 
 セットアップが完了したら以下の手順でデプロイします。
@@ -82,7 +87,9 @@ http://kobe.rubyist.co/nnect
 
 `staging`になっている部分は必要に応じて`production`に置き換えてください。
 
-### consoleを開く
+また、以下のコマンドはheroku_sanとHeroku Toolbeltの両方で用意されているものも多いので、必ずしもこのコマンドしか使えない、というわけではありません。
+
+### Rails consoleを開く
 
 データの更新を行わない場合
 
@@ -112,4 +119,55 @@ heroku config:set SECRET_KEY_BASE=xxxx -r staging
 
 ````
 heroku config -r staging
+````
+
+### rakeコマンドを実行する
+
+````
+heroku run rake (コマンド名) -r staging
+
+# 例
+heroku run rake routes -r staging
+````
+
+### インスタンスを再起動する
+
+````
+heroku restart -r staging
+````
+
+### 強制的にデプロイする
+
+何らかの事情でHerokuとローカルの整合性があわなくなった場合は、forceオプションを付けることで強制的にデプロイすることができます。
+
+````
+bin/rake staging deploy:force
+````
+
+### 一時的にシステムを停止する
+
+データのメンテナンス等が必要な場合は以下のコマンドでシステムを停止することができます。
+
+````
+heroku maintenance:on -r staging
+````
+
+再開させる場合は off してください。
+
+````
+heroku maintenance:off -r staging
+````
+
+### データベースのバックアップを手動実行する
+
+PG Backups add-onを使うと定期的にバックアップを実行してくれますが、手動実行したい場合は以下のコマンドを実行します。
+
+````
+heroku pgbackups:capture --expire -r staging
+````
+
+現在保存されているバックアップの一覧は以下のコマンドで確認できます。
+
+````
+heroku pgbackups -r staging
 ````
