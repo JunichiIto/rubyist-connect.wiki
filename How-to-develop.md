@@ -10,10 +10,30 @@
 - GitHub issueを使ったワークフローが未定。
 - 着手済みや対応完了を他の人に知らせる方法はあるか？
 - できればCIを入れてテストを自動的に回したい。
+- 本家リポジトリのmasterにマージして良いのか？
+
+### 本家リポジトリをリモートリポジトリとして登録する
+
+本家リポジトリをupstreamという名前のリモートリポジトリとして登録します。  
+なお、この作業を実施するのは最初の一回だけです。
+
+````
+git remote add upstream git@github.com:yuji-shimoda/rubyist-connect.git
+````
+
+### 本家リポジトリの最新状態を取り込む
+
+以下の手順で本家リポジトリの最新状態を取り込みます。
+
+````
+git checkout master
+git fetch upstream
+git merge upstream/master
+````
 
 ### 開発用ブランチを作成する
 
-開発用ブランチを作成します。
+本家リポジトリの最新状態を取り込んだら、開発用ブランチを作成します。
 
 ````
 git checkout -b (任意のブランチ名)
@@ -49,6 +69,10 @@ pull requestの作成手順は以下のページの「3. GitHub上で、Pull Req
 
 [GitHub初心者はForkしない方のPull Requestから入門しよう](http://blog.qnyp.com/2013/05/28/pull-request-for-github-beginners/)
 
-なお、pull requestの送信先は「yuji-shimoda:master」になります。
+なお、pull requestの送信先は「yuji-shimoda:master（本家リポジトリ）」になります。
 
 開発手順は以上です。
+
+**参考文献**
+
+- [GitHubでFork/cloneしたリポジトリを本家リポジトリに追従する](http://qiita.com/xtetsuji/items/555a1ef19ed21ee42873)
