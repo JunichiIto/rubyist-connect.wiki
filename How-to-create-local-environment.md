@@ -150,3 +150,7 @@ bin/rspec
 ````
 
 以上で環境構築は完了です。
+
+アプリケーションに変更を加える場合は、続けて開発手順を確認してください。
+
+[開発手順](https://github.com/yuji-shimoda/rubyist-connect/wiki/How-to-develop)
