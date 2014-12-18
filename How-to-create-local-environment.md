@@ -65,6 +65,10 @@ Powのインストールは以下のコマンドで実行できます。
 curl get.pow.cx | sh
 ````
 
+Powについて詳しく知りたい場合はネットの情報を参考にしてみてください。
+
+例：[Rails開発でおすすめのRackサーバ「Pow」](http://doruby.kbmj.com/oneafter999_on_rails/20141022/Rails_Rack_Pow_)
+
 ## rubyist-connectの環境構築
 
 これ以降はrubyist-connect固有の環境構築手順になります。
