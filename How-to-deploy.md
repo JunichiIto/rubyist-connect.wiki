@@ -53,6 +53,11 @@ GitHubから最新のコードを取得します。
 ````
 git checkout master
 git pull
+
+# もしくは
+git checkout master
+git fetch upstream
+git merge upstream/master
 ````
 
 ### テストを実行する
