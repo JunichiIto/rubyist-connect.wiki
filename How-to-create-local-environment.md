@@ -24,8 +24,9 @@ Rubyのバージョン管理はrbenvで行うことを推奨します。
 [rbenv を使っているなら rbenv-gem-rehash を使おう](http://qiita.com/riocampos/items/f0fe7217972b312c4f3a)
 
 追記：既に rbenv を利用しているが、rbenv install -l で Ruby 2.1.5 がリストに無い場合は以下を実行してください。
+```
 brew update && brew upgrade ruby-build
-
+```
 ### 適切なバージョンのRubyのインストール
 
 rbenvを使ってRubyをインストールしてください。  
