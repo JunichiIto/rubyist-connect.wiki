@@ -63,7 +63,7 @@ GitHubアカウントを作成していない人はアカウントを作成し�
 
 ### Powのインストール
 
-Powをインストールしておくと、毎回Railsサーバーを立ち上げなくて済むので非常に便利です。  
+Powをインストールしておくと、毎回Railsサーバーを立ち上げなくて済むので非常に便利です。（ただしMac限定）  
 Powのインストールは以下のコマンドで実行できます。
 
 ````
@@ -114,6 +114,32 @@ rakeコマンドを使って開発用データベースを作成してくださ�
 ````
 bin/rake db:create
 bin/rake db:migrate
+````
+
+### settings.local.ymlを用意する
+
+以下のコマンドを使ってsettings.local.ymlをコピーします。
+
+````
+cp config/settings.local.yml.sample config/settings.local.yml
+````
+
+次に適当なテキストエディタを使って config/settings.local.yml を以下のように編集します。
+
+#### Pow (rubyist-connect.dev)を使う場合
+
+````yaml
+github:
+  client_id: '34ce07179a5538130a52'
+  secret: '028fafc572b1d3d790acb4d20171d5a3eb200af8'
+````
+
+#### rails s (localhost:3000)を使う場合
+
+````yaml
+github:
+  client_id: 'f11237c6b02251033dea'
+  secret: '48f3a84d6c5a89c4a017a550ac8aa880618bb26d'
 ````
 
 ### Powのリンクを作成する
