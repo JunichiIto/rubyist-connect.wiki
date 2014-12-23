@@ -126,7 +126,7 @@ cp config/settings.local.yml.sample config/settings.local.yml
 
 次に適当なテキストエディタを使って config/settings.local.yml を以下のように編集します。
 
-#### Pow (rubyist-connect.dev)を使う場合
+#### Pow (http://rubyist-connect.dev)を使う場合（推奨）
 
 ````yaml
 github:
@@ -134,7 +134,7 @@ github:
   secret: '028fafc572b1d3d790acb4d20171d5a3eb200af8'
 ````
 
-#### rails s (localhost:3000)を使う場合
+#### rails s (http://localhost:3000)を使う場合
 
 ````yaml
 github:
