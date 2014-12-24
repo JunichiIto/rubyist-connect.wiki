@@ -54,6 +54,27 @@ Homebrewをインストールしていない場合は、先にHomebrewをイン�
 
 このあたりの情報も変化が激しいので、適宜ネット上の最新情報を参考にしてみてください。
 
+追記：
+
+途中で次のようなエラーが出た場合、Homebrewの権限がまずいかもしれません。
+
+```
+initdb: cannot be run as root
+Please log in (using, e.g., "su") as the (unprivileged) user that will
+own the server process.
+Warning: The post-install step did not complete successfully
+You can try again using `brew postinstall postgresql`
+```
+
+`brew install xxx`で`Error: Permission denied`が出たため`sudo brew xxx`を実行していましたが、root権限で実行しちゃだめとのエラーなので、brewディレクトリの権限を変更する必要があります。
+（your_nameの部分は自分のユーザーに置き換えてください）
+
+```
+sudo chown -R $USER /usr/local
+sudo chown -R $USER /Library/Caches/Homebrew
+sudo chown -R $USER /Users/your_name/Library/Logs/Homebrew
+```
+
 ### Gitのインストール
 
 Gitのインストールが済んでいない人はGitをインストールしてください。
