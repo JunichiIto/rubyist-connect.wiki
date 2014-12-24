@@ -28,6 +28,12 @@ Rubyのバージョン管理はrbenvで行うことを推奨します。
 $ brew update && brew upgrade ruby-build
 $ rbenv install 2.1.5
 ```
+
+追記：それでもRuby 2.1.5がリストにない場合は下記サイトを参考にruby-buildを最新にして下さい。
+
+[rbenv install -l で最新バージョンが出ない時の対処](http://qiita.com/yahsan2/items/afbabacfd414d13a1504)
+
+
 ### 適切なバージョンのRubyのインストール
 
 rbenvを使ってRubyをインストールしてください。  
@@ -183,6 +189,18 @@ GitHub Loginボタンをクリックし、ログインできることを確認�
 ````
 bin/rspec
 ````
+
+追記：テストの前にテスト用のDBスキーマを作成してください。既に作成済みであれば必要ありません。
+
+````
+createdb 'Rubyist-connect_test'
+````
+
+DBスキーマ確認コマンド
+````
+psql -l
+````
+
 
 以上で環境構築は完了です。
 
