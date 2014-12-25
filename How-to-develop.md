@@ -63,7 +63,8 @@ git push -u origin (開発用ブランチ名)
 
 ### Pull requestを作成する
 
-GitHubで自分のアカウントにフォークしたrubyist-connectを開き、pull requestを作成します。
+GitHubで自分のアカウントにフォークしたrubyist-connectを開き、pull requestを作成します。  
+pull requestのコメントには対応したissueのURLを含めてください。
 
 pull requestの作成手順は以下のページの「3. GitHub上で、Pull Requestを作成する」以降を参考にしてみてください。
 
