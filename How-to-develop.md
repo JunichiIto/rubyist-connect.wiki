@@ -5,13 +5,6 @@
 うまくいかない場合は [Issue](https://github.com/yuji-shimoda/rubyist-connect/issues) 等を利用して質問してください。  
 また、手順の間違いや他の人も困りそうな補足事項があれば、このWikiを自由に編集してもらって構いません。
 
-### TODO
-
-- GitHub issueを使ったワークフローが未定。
-- 着手済みや対応完了を他の人に知らせる方法はあるか？
-- できればCIを入れてテストを自動的に回したい。
-- 本家リポジトリのmasterにマージして良いのか？
-
 ### 本家リポジトリをリモートリポジトリとして登録する
 
 本家リポジトリをupstreamという名前のリモートリポジトリとして登録します。  
@@ -30,6 +23,13 @@ git checkout master
 git fetch upstream
 git merge upstream/master
 ````
+
+### GitHub issueで自分をアサインする
+
+GitHub issueから対応するissueを選択し、自分をAssigneeにしてください。  
+これで「このissueは私がやります」のサインになります。
+
+https://github.com/yuji-shimoda/rubyist-connect/issues
 
 ### 開発用ブランチを作成する
 
@@ -70,6 +70,11 @@ pull requestの作成手順は以下のページの「3. GitHub上で、Pull Req
 [GitHub初心者はForkしない方のPull Requestから入門しよう](http://blog.qnyp.com/2013/05/28/pull-request-for-github-beginners/)
 
 なお、pull requestの送信先は「yuji-shimoda:master（本家リポジトリ）」になります。
+
+### GitHub issueをクローズする
+
+対象のGitHub issueをクローズしてください。その際、pull requestのURLをコメントに含めてください。  
+これで「対応しました」のサインになります。
 
 開発手順は以上です。
 
