@@ -211,16 +211,21 @@ GitHub Loginボタンをクリックし、ログインできることを確認�
 bin/rspec
 ````
 
-追記：テストの前にテスト用のDBスキーマを作成してください。既に作成済みであれば必要ありません。
+#### テスト用のDBスキーマがなくてテストが実行できない場合
 
-````
-createdb 'Rubyist-connect_test'
-````
+DBスキーマ確認コマンドを実行して、"Rubyist-connect_test"が存在しているか確認してください。
 
-DBスキーマ確認コマンド
 ````
 psql -l
 ````
+
+もしなければ、以下のコマンドで作成してください。
+
+````
+RAILS_ENV=test rake db:create
+RAILS_ENV=test rake db:migrate
+````
+
 
 
 以上で環境構築は完了です。
