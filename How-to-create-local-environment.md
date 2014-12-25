@@ -58,7 +58,7 @@ Homebrewをインストールしていない場合は、先にHomebrewをイン�
 
 このあたりの情報も変化が激しいので、適宜ネット上の最新情報を参考にしてみてください。
 
-追記：
+#### initdb: cannot be run as root というようなエラーが出る場合
 
 途中で次のようなエラーが出た場合、Homebrewの権限がまずいかもしれません。
 
@@ -70,7 +70,7 @@ Warning: The post-install step did not complete successfully
 You can try again using `brew postinstall postgresql`
 ```
 
-`brew install xxx`で`Error: Permission denied`が出たため`sudo brew xxx`を実行していましたが、root権限で実行しちゃだめとのエラーなので、brewディレクトリの権限を変更する必要があります。
+`brew install xxx`で`Error: Permission denied`が出たため`sudo brew xxx`を実行していましたが、root権限で実行しちゃだめとのエラーなので、brewディレクトリの権限を変更する必要があります。  
 （your_nameの部分は自分のユーザーに置き換えてください）
 
 ```
