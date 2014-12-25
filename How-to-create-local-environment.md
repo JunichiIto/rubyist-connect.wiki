@@ -230,7 +230,7 @@ RAILS_ENV=test rake db:create
 RAILS_ENV=test rake db:migrate
 ````
 
-
+## まとめ
 
 以上で環境構築は完了です。
 
