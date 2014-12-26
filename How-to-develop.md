@@ -24,6 +24,22 @@ git fetch upstream
 git merge upstream/master
 ````
 
+### テストが全てパスすることを確認する
+
+テストが全てパスすることを確認してください。
+
+````
+bin/rspec
+````
+
+#### テストが動かない/失敗する場合の原因と対策
+
+- migrationが追加された => `bin/rake db:migrate` を実行
+- Gemfileが更新された => `bundle install -j4` を実行
+- Rubyのバージョンが上がった => `.ruby-version` を確認して、そのバージョンのRubyをインストール、その後 `bundle install -j4`
+- [Travis CI](https://travis-ci.org/yuji-shimoda/rubyist-connect)がFailしている => できれば原因を調整して修正する（GitHub issueの発行＆pull request作成）。難しそうならGitHub issueに報告する。
+- その他 => コミットログ等を確認して、自力で解決する。難しそうならGitHub issueに報告する。必要に応じてWikiやREADMEを更新する。
+
 ### GitHub issueで自分をアサインする
 
 GitHub issueから対応するissueを選択し、自分をAssigneeにしてください。  
