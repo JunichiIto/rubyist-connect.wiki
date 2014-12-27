@@ -12,7 +12,7 @@
 ### rbenvのインストール
 
 Rubyのバージョン管理はrbenvで行うことを推奨します。  
-筆者は以下の記事を見ながらインストールしました。
+以下はrbenvのセットアップを説明しているサイトの例です。
 
 [OS X で rbenv を使って ruby 1.9.3 or 2.0.0 の環境を作る](http://qiita.com/sora_h/items/9dd797f42e7bea674705)
 
@@ -34,14 +34,14 @@ https://github.com/yuji-shimoda/rubyist-connect/blob/master/.ruby-version
 #### rubyist-connectで利用しているRubyのバージョンが見つからない場合
 
 既に rbenv を利用しているが、rbenv install -l で 対象のバージョンがリストに無い場合は以下を実行してください。  
-（Ruby 2.1.5を例として挙げます）
+（Ruby 2.2.0を例として挙げます）
 
 ```
 $ brew update && brew upgrade ruby-build
-$ rbenv install 2.1.5
+$ rbenv install 2.2.0
 ```
 
-それでもRuby 2.1.5がリストにない場合は下記サイトを参考にruby-buildを最新にして下さい。
+それでもRuby 2.2.0がリストにない場合は下記サイトを参考にruby-buildを最新にして下さい。
 
 [rbenv install -l で最新バージョンが出ない時の対処](http://qiita.com/yahsan2/items/afbabacfd414d13a1504)
 
