@@ -138,12 +138,12 @@ bundleコマンドが見つからない場合は、先にgemをインストー�
 gem install bundler
 ````
 
-### 開発用データベースを作成する
+### 開発用/テスト用データベースを作成する
 
-rakeコマンドを使って開発用データベースを作成してください。
+rakeコマンドを使って開発用/テスト用データベースを作成してください。
 
 ````
-bin/rake db:create
+bin/rake db:create:all
 bin/rake db:migrate
 ````
 
@@ -213,21 +213,6 @@ GitHub Loginボタンをクリックし、ログインできることを確認�
 
 ````
 bin/rspec
-````
-
-#### テスト用のDBスキーマがなくてテストが実行できない場合
-
-DBスキーマ確認コマンドを実行して、"Rubyist-connect_test"が存在しているか確認してください。
-
-````
-psql -l
-````
-
-もしなければ、以下のコマンドで作成してください。
-
-````
-RAILS_ENV=test rake db:create
-RAILS_ENV=test rake db:migrate
 ````
 
 ## まとめ
