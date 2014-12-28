@@ -185,7 +185,28 @@ gem install powder
 powder link
 powder open
 ````
+```
+# 12/28 Ruby 2.2.0 update 後、gem install bundler したら以下のエラーだった。
+$ gem install powder
+ERROR:  While executing gem ... (Gem::RemoteFetcher::FetchError)
+    Errno::ETIMEDOUT: Operation timed out - connect(2) for "au-m.rubygems.org" port 443 (https://api.rubygems.org/gems/powder-0.3.0.gem)
+$
 
+# 一時的に、インストールソースを変更して対処
+$ gem source --remove https://rubygems.org/
+https://rubygems.org/ removed from sources
+$ gem source --add https://tokyo-m.rubygems.org/
+ 
+https://tokyo-m.rubygems.org/ added to sources 
+$ gem install powder
+Fetching: powder-0.3.0.gem (100%)
+Successfully installed powder-0.3.0
+Parsing documentation for powder-0.3.0
+Installing ri documentation for powder-0.3.0
+Done installing documentation for powder after 0 seconds
+1 gem installed
+$ 
+```
 ブラウザが起動し、 http://rubyist-connect.dev というURLでエラーなく画面が表示されればOKです。
 
 #### PowderのTips
